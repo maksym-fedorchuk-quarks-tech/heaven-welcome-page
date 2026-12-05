@@ -83,4 +83,4 @@ function byIds(req, res, items) {
   return res.status(200).json(ids.length === 1 ? found[0] : found);
 }
 
-module.exports = { handle, baseUrl, paginate, filterItems, byIds };
+module.exports = { handle, baseUrl, pageUrl, paginate, filterItems, byIds };

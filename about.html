@@ -84,22 +84,29 @@
 
             <h3>Souls</h3>
             <p>Souls are generated, not stored. Each soul has an <code>id</code>, a <code>name</code>, a
-                <code>location</code> and a <code>status</code>. Every request returns different souls.</p>
+                <code>location</code> and a <code>status</code>. Every request returns different souls, unless you
+                pass a <code>seed</code>.</p>
+            <p><strong>Reproducible souls.</strong> Add <code>seed</code> (1 to 64 letters, digits, <code>-</code>
+                or <code>_</code>) and the same request always returns the same souls, which is handy for tutorials
+                and tests. With a seed, batches also have pages: <code>seed=tutorial&amp;page=2</code> is always the
+                same 100 souls. <code>/souls?seed=X&amp;count=5</code> returns the first five souls of
+                <code>/souls/batch?seed=X</code> with the same filters.</p>
 
             <h4>GET <code>/souls</code></h4>
             <p>A short list, up to 20 souls (<code>count</code>, default 20). Filters: <code>location</code> (a
                 location id) and <code>status</code>: <code>registered</code>, <code>in_transit</code>,
                 <code>wandering</code>, <code>praying</code>, <code>resting</code>, <code>watching</code>,
-                <code>lost</code>.<br>
+                <code>lost</code>. Optional <code>seed</code>. No limit.<br>
                 <code>https://heavensdata.com/api/souls?location=4&amp;status=resting</code></p>
 
             <h4>GET <code>/souls/batch</code></h4>
             <p>A batch of exactly 100 generated souls per call, with the same <code>location</code> and
-                <code>status</code> filters. Each requester gets a limited number of batches per hour; the headers
-                <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code> and
-                <code>X-RateLimit-Reset</code> (seconds) show what is left. When the limit is reached the API
-                answers <code>429</code> with a <code>Retry-After</code> header.<br>
-                <code>https://heavensdata.com/api/souls/batch?status=praying</code></p>
+                <code>status</code> filters. With a <code>seed</code> you can add <code>page</code> (1 to 10000), and
+                <code>info</code> then carries <code>seed</code>, <code>page</code>, <code>next</code> and
+                <code>prev</code>. Batches are limited to 10 per hour per requester. When the limit is reached the
+                API answers <code>429</code> with a <code>Retry-After</code> header (seconds).<br>
+                <code>https://heavensdata.com/api/souls/batch?status=praying</code><br>
+                <code>https://heavensdata.com/api/souls/batch?seed=tutorial&amp;page=2</code></p>
 
             <h3>Errors</h3>
             <p>Errors look like <code>{ "error": "..." }</code>. <code>400</code> is a bad parameter,
@@ -109,7 +116,8 @@
             <h3>Good to know</h3>
             <ul class="text">
                 <li>Character statuses are part of the API fiction and may differ from the series.</li>
-                <li>The limit is best effort and may be loose; please be kind to the service.</li>
+                <li>Handle <code>429</code> in your code: wait for <code>Retry-After</code> seconds, then go on.
+                    Please be kind to the service.</li>
                 <li>Heaven's Data is an unofficial fan project. It is not affiliated with, or endorsed by, the
                     creators or producers of Preacher.
                 </li>
@@ -126,7 +134,7 @@
             <section>
                 <h3>Contact us</h3>
                 <ul class="icons alt">
-                    <li><a href="#">info@heavensdata.com</a></li>
+                    <li><a href="mailto:info@heavensdata.com">info@heavensdata.com</a></li>
 
                 </ul>
 
