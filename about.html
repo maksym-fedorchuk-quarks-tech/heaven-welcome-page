@@ -103,20 +103,21 @@
             <p>A batch of exactly 100 generated souls per call, with the same <code>location</code> and
                 <code>status</code> filters. With a <code>seed</code> you can add <code>page</code> (1 to 10000), and
                 <code>info</code> then carries <code>seed</code>, <code>page</code>, <code>next</code> and
-                <code>prev</code>. Batches are limited to 10 per hour per requester. When the limit is reached the
-                API answers <code>429</code> with a <code>Retry-After</code> header (seconds).<br>
+                <code>prev</code>. Batches are limited to 10 per hour per IP address. When the limit is reached the
+                API answers <code>429 Too Many Requests</code> (plain text, not JSON) until the hour is over.<br>
                 <code>https://heavensdata.com/api/souls/batch?status=praying</code><br>
                 <code>https://heavensdata.com/api/souls/batch?seed=tutorial&amp;page=2</code></p>
 
             <h3>Errors</h3>
             <p>Errors look like <code>{ "error": "..." }</code>. <code>400</code> is a bad parameter,
                 <code>404</code> means nothing matched (<code>There is nothing here</code>),
-                <code>405</code> is any method other than GET, <code>429</code> is the batch limit.</p>
+                <code>405</code> is any method other than GET. The one exception is <code>429</code>, the batch
+                limit: its body is plain text, so check the status code before parsing JSON.</p>
 
             <h3>Good to know</h3>
             <ul class="text">
                 <li>Character statuses are part of the API fiction and may differ from the series.</li>
-                <li>Handle <code>429</code> in your code: wait for <code>Retry-After</code> seconds, then go on.
+                <li>Handle <code>429</code> in your code: stop and try again later, up to an hour.
                     Please be kind to the service.</li>
                 <li>Heaven's Data is an unofficial fan project. It is not affiliated with, or endorsed by, the
                     creators or producers of Preacher.

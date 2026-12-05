@@ -2,14 +2,12 @@
 
 Items to agree on before or after merging. Add here instead of deciding silently.
 
-## Before merging HD-1 (owner)
+## Production (owner)
 
-- [ ] **Check the Vercel preview.** It is behind Vercel login, so nothing has been opened yet. Check every endpoint,
-      the `[id]` routes, `seed`/`page` on souls, `429` on the batch, and the three pages plus `404.html`.
-- [ ] **Vercel Firewall rate-limit rule** for `/api/souls/batch`: 10 requests per hour per IP, answering `429`.
-      The in-code limiter stays as a best-effort backup (it is per function instance).
-- [ ] **Domain.** `heavensdata.com` is canonical; `www.heavensdata.com` redirects to it in Vercel domain settings.
-- [ ] Merge `HD-1` into `main`.
+- [ ] **Domain.** `heavensdata.com` is canonical, but `www.heavensdata.com` serves the site with `200` instead of
+      redirecting. Set the redirect in Vercel domain settings.
+- [ ] **`X-RateLimit-*` headers.** They come from the in-code backup limiter, not from the Firewall rule, so they can
+      disagree with the real limit. Remove them, or keep them undocumented as now?
 
 ## Cleanup outside this repository (owner)
 
@@ -20,7 +18,6 @@ Items to agree on before or after merging. Add here instead of deciding silently
 
 ## Needs a decision (postponed, not blocking MVP)
 
-- [ ] **Who is a "requester" for the batch limit?** The IP, as seen by the Vercel Firewall rule. The in-code backup keeps only a salted hash of it in memory.
 - [ ] **`/souls` vs `/souls/batch`.** Keep both, or fold the short list into the batch endpoint?
 - [ ] **Soul fields.** Now `id`, `name`, `status`, `location`. Anything else (dates, link to a character)?
 - [ ] **Characters and souls.** Should some characters have a matching soul (`soul_id`)?
