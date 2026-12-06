@@ -11,16 +11,14 @@ Items to agree on before or after merging. Add here instead of deciding silently
 
 ## Cleanup outside this repository (owner)
 
-- [ ] Delete the `GCP_KEY` secret in the GitHub repository settings (the GCS deploy workflow is removed). Still present.
 - [ ] Check that DNS for the domain points to Vercel only.
 
-GCP resources are removed and the old data-source repository is gone (owner, 2026-12-06).
+GCP resources and the `GCP_KEY` secret are removed, the old data-source repository is gone (owner, 2026-12-06).
 
 ## Needs a decision (postponed, not blocking MVP)
 
 - [ ] **Soul fields.** Now `id`, `name`, `status`, `location`. Anything else (dates, link to a character)?
 - [ ] **Characters and souls.** Should some characters have a matching soul (`soul_id`)?
-- [ ] **Page size.** Catalog pages hold 10 items (to show paging with 16 characters). Rick and Morty uses 20.
 - [ ] **Catalog content.** Review the 16 characters, their statuses and species. Statuses are API fiction, not canon.
 - [ ] **Fan-project wording.** Kept as is for MVP; review the "unofficial, not affiliated" disclaimer and the use of character names.
 - [ ] **Cookies.** Postponed on purpose. Nothing sets cookies now.
