@@ -28,7 +28,7 @@
             <li><a href="locations.html">Our locations</a></li>
         </ul>
         <ul class="icons">
-            <li><a href="https://www.instagram.com/heavens.data" class="icon brands fa-instagram"><span class="label">Instagram</span></a>
+            <li><a href="https://www.instagram.com/data.preacher/" class="icon brands fa-instagram"><span class="label">Instagram</span></a>
             </li>
             <li><a href="https://github.com/maksym-fedorchuk-quarks-tech/heaven-welcome-page"
                    class="icon brands fa-github"><span class="label">GitHub</span></a></li>
@@ -86,6 +86,8 @@
             <p>Souls are generated, not stored. Each soul has an <code>id</code>, a <code>name</code>, a
                 <code>location</code> and a <code>status</code>. Every request returns different souls, unless you
                 pass a <code>seed</code>.</p>
+            <p>There are two endpoints: <code>/souls</code> for a quick look (up to 20 souls, no limit) and
+                <code>/souls/batch</code> for bulk loading (100 souls per call, limited).</p>
             <p><strong>Reproducible souls.</strong> Add <code>seed</code> (1 to 64 letters, digits, <code>-</code>
                 or <code>_</code>) and the same request always returns the same souls, which is handy for tutorials
                 and tests. With a seed, batches also have pages: <code>seed=tutorial&amp;page=2</code> is always the
@@ -146,7 +148,7 @@
             <section>
                 <h3>Social</h3>
                 <ul class="icons alt">
-                    <li><a href="https://www.instagram.com/heavens.data" class="icon brands fa-instagram"><span
+                    <li><a href="https://www.instagram.com/data.preacher/" class="icon brands fa-instagram"><span
                             class="label">Instagram</span></a></li>
                     <li><a href="https://github.com/maksym-fedorchuk-quarks-tech/heaven-welcome-page"
                            class="icon brands fa-github"><span class="label">GitHub</span></a></li>

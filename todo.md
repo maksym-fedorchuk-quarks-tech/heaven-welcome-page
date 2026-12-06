@@ -11,20 +11,18 @@ Items to agree on before or after merging. Add here instead of deciding silently
 
 ## Cleanup outside this repository (owner)
 
-- [ ] Delete the `GCP_KEY` secret in the GitHub repository settings (the GCS deploy workflow is removed).
-- [ ] Decommission the GCS bucket `www.heavensdata.com`, the `token-generator` Cloud Function and the BigQuery token tables in project `publicdatasource`.
+- [ ] Delete the `GCP_KEY` secret in the GitHub repository settings (the GCS deploy workflow is removed). Still present.
 - [ ] Check that DNS for the domain points to Vercel only.
-- [ ] Archive the `heaven-data-source` repository once nothing depends on it.
+
+GCP resources are removed and the old data-source repository is gone (owner, 2026-12-06).
 
 ## Needs a decision (postponed, not blocking MVP)
 
-- [ ] **`/souls` vs `/souls/batch`.** Keep both, or fold the short list into the batch endpoint?
 - [ ] **Soul fields.** Now `id`, `name`, `status`, `location`. Anything else (dates, link to a character)?
 - [ ] **Characters and souls.** Should some characters have a matching soul (`soul_id`)?
 - [ ] **Page size.** Catalog pages hold 10 items (to show paging with 16 characters). Rick and Morty uses 20.
 - [ ] **Catalog content.** Review the 16 characters, their statuses and species. Statuses are API fiction, not canon.
 - [ ] **Fan-project wording.** Kept as is for MVP; review the "unofficial, not affiliated" disclaimer and the use of character names.
-- [ ] **Instagram link.** Pages use `instagram.com/heavens.data`; the unmerged `november-dev` branch switched it to `instagram.com/data.preacher`. Which one?
 - [ ] **Cookies.** Postponed on purpose. Nothing sets cookies now.
 
 ## Portal
@@ -32,7 +30,8 @@ Items to agree on before or after merging. Add here instead of deciding silently
 - [ ] All Saints Church has no picture of its own and shows the site background (`images/bg.png`).
 - [ ] Location texts (Registration Gate rewritten from a lorem ipsum placeholder) need the owner's review.
 - [ ] Images are 1.7 to 3 MB PNGs; compress them for faster pages.
-
+- [ ] **Google Fonts.** `assets/css/main.css` loads Merriweather and Source Sans Pro from `fonts.googleapis.com`, so every
+      page view sends the visitor's IP to Google. Self-host the fonts to match "we collect nothing"?
 ## Ideas for later
 
 - [ ] OpenAPI spec and a "Try it" console on the docs page.
