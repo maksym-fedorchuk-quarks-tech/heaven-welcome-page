@@ -1,6 +1,6 @@
 // Tunable constants. Open questions about them live in todo.md.
 module.exports = {
-  PAGE_SIZE: 10, // catalog resources (characters, locations)
+  PAGE_SIZE: 20, // catalog resources (characters, locations), as in the Rick and Morty API
   SOULS_LIST_MAX: 20, // /api/souls?count=
   SOULS_LIST_DEFAULT: 20,
   BATCH_SIZE: 100, // /api/souls/batch

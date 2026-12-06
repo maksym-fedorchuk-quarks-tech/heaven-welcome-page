@@ -19,7 +19,6 @@ GCP resources and the `GCP_KEY` secret are removed, the old data-source reposito
 
 - [ ] **Soul fields.** Now `id`, `name`, `status`, `location`. Anything else (dates, link to a character)?
 - [ ] **Characters and souls.** Should some characters have a matching soul (`soul_id`)?
-- [ ] **Page size.** Catalog pages hold 10 items (to show paging with 16 characters). Rick and Morty uses 20.
 - [ ] **Catalog content.** Review the 16 characters, their statuses and species. Statuses are API fiction, not canon.
 - [ ] **Fan-project wording.** Kept as is for MVP; review the "unofficial, not affiliated" disclaimer and the use of character names.
 - [ ] **Cookies.** Postponed on purpose. Nothing sets cookies now.
