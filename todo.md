@@ -14,7 +14,7 @@ Items to agree on before or after merging. Add here instead of deciding silently
 - [ ] Delete the `GCP_KEY` secret in the GitHub repository settings (the GCS deploy workflow is removed). Still present.
 - [ ] Check that DNS for the domain points to Vercel only.
 
-GCP resources in `publicdatasource` are removed and `heaven-data-source` is archived (owner, 2026-12-06).
+GCP resources are removed and the old data-source repository is gone (owner, 2026-12-06).
 
 ## Needs a decision (postponed, not blocking MVP)
 
@@ -23,7 +23,6 @@ GCP resources in `publicdatasource` are removed and `heaven-data-source` is arch
 - [ ] **Page size.** Catalog pages hold 10 items (to show paging with 16 characters). Rick and Morty uses 20.
 - [ ] **Catalog content.** Review the 16 characters, their statuses and species. Statuses are API fiction, not canon.
 - [ ] **Fan-project wording.** Kept as is for MVP; review the "unofficial, not affiliated" disclaimer and the use of character names.
-- [ ] **Instagram link.** Pages use `instagram.com/heavens.data`; the unmerged `november-dev` branch switched it to `instagram.com/data.preacher`. Which one?
 - [ ] **Cookies.** Postponed on purpose. Nothing sets cookies now.
 
 ## Portal
@@ -31,6 +30,10 @@ GCP resources in `publicdatasource` are removed and `heaven-data-source` is arch
 - [ ] All Saints Church has no picture of its own and shows the site background (`images/bg.png`).
 - [ ] Location texts (Registration Gate rewritten from a lorem ipsum placeholder) need the owner's review.
 - [ ] Images are 1.7 to 3 MB PNGs; compress them for faster pages.
+- [ ] **Google Fonts.** `assets/css/main.css` loads Merriweather and Source Sans Pro from `fonts.googleapis.com`, so every
+      page view sends the visitor's IP to Google. Self-host the fonts to match "we collect nothing"?
+- [ ] **Stale branches** `october_dev` and `november-dev` (unmerged, superseded by HD-1), `masively` and `token` (merged)
+      still mention the old data-source repository and GCP. Delete them?
 
 ## Ideas for later
 
