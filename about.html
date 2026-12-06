@@ -86,6 +86,8 @@
             <p>Souls are generated, not stored. Each soul has an <code>id</code>, a <code>name</code>, a
                 <code>location</code> and a <code>status</code>. Every request returns different souls, unless you
                 pass a <code>seed</code>.</p>
+            <p>There are two endpoints: <code>/souls</code> for a quick look (up to 20 souls, no limit) and
+                <code>/souls/batch</code> for bulk loading (100 souls per call, limited).</p>
             <p><strong>Reproducible souls.</strong> Add <code>seed</code> (1 to 64 letters, digits, <code>-</code>
                 or <code>_</code>) and the same request always returns the same souls, which is handy for tutorials
                 and tests. With a seed, batches also have pages: <code>seed=tutorial&amp;page=2</code> is always the

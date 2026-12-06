@@ -11,14 +11,13 @@ Items to agree on before or after merging. Add here instead of deciding silently
 
 ## Cleanup outside this repository (owner)
 
-- [ ] Delete the `GCP_KEY` secret in the GitHub repository settings (the GCS deploy workflow is removed).
-- [ ] Decommission the GCS bucket `www.heavensdata.com`, the `token-generator` Cloud Function and the BigQuery token tables in project `publicdatasource`.
+- [ ] Delete the `GCP_KEY` secret in the GitHub repository settings (the GCS deploy workflow is removed). Still present.
 - [ ] Check that DNS for the domain points to Vercel only.
-- [ ] Archive the `heaven-data-source` repository once nothing depends on it.
+
+GCP resources in `publicdatasource` are removed and `heaven-data-source` is archived (owner, 2026-12-06).
 
 ## Needs a decision (postponed, not blocking MVP)
 
-- [ ] **`/souls` vs `/souls/batch`.** Keep both, or fold the short list into the batch endpoint?
 - [ ] **Soul fields.** Now `id`, `name`, `status`, `location`. Anything else (dates, link to a character)?
 - [ ] **Characters and souls.** Should some characters have a matching soul (`soul_id`)?
 - [ ] **Page size.** Catalog pages hold 10 items (to show paging with 16 characters). Rick and Morty uses 20.
