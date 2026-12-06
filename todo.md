@@ -32,9 +32,6 @@ GCP resources are removed and the old data-source repository is gone (owner, 202
 - [ ] Images are 1.7 to 3 MB PNGs; compress them for faster pages.
 - [ ] **Google Fonts.** `assets/css/main.css` loads Merriweather and Source Sans Pro from `fonts.googleapis.com`, so every
       page view sends the visitor's IP to Google. Self-host the fonts to match "we collect nothing"?
-- [ ] **Stale branches** `october_dev` and `november-dev` (unmerged, superseded by HD-1), `masively` and `token` (merged)
-      still mention the old data-source repository and GCP. Delete them?
-
 ## Ideas for later
 
 - [ ] OpenAPI spec and a "Try it" console on the docs page.
