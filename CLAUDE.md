@@ -28,7 +28,6 @@ locations, used to learn paging, filtering, bulk loading, rate limits and funnel
 ## Decisions
 
 - Canonical host: `heavensdata.com`.
-- Social link: the owner's Instagram `instagram.com/data.preacher`.
 - Batch limit: 10 per hour per IP, enforced by a Vercel Firewall rule; the in-memory limiter in `api/_lib/limiter.js` is only a best-effort backup.
 - `/api/souls` and `/api/souls/batch` stay two separate endpoints: `/souls` is a short unlimited list (up to 20)
   for a first look, `/souls/batch` is 100 souls per call under the limit, for bulk loading.

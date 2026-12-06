@@ -11,10 +11,9 @@ Items to agree on before or after merging. Add here instead of deciding silently
 
 ## Cleanup outside this repository (owner)
 
-- [ ] Delete the `GCP_KEY` secret in the GitHub repository settings (the GCS deploy workflow is removed). Still present.
 - [ ] Check that DNS for the domain points to Vercel only.
 
-GCP resources are removed and the old data-source repository is gone (owner, 2026-12-06).
+GCP resources and the `GCP_KEY` secret are removed, the old data-source repository is gone (owner, 2026-12-06).
 
 ## Needs a decision (postponed, not blocking MVP)
 
